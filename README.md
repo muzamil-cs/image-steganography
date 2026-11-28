@@ -50,11 +50,3 @@ stego_project/
 - **Decode**: upload the resulting image. The app reads the last bit of every
   pixel channel in order until it hits the end marker, then reassembles the
   original text.
-
-## Notes for your report / demo
-
-- This matches Modules 1 & 2 from the original report (Encoder + Decoder).
-  The AI/CNN detection module has intentionally been left out to keep scope
-  manageable for a 2-feature project.
-- You can still cite the LSB technique, PNG lossless requirement, and Pillow
-  usage in your write-up — all of that is unchanged from the original plan.
