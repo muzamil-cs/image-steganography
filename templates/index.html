@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}PixelVault — Image Steganography{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <p class="eyebrow">Hide it. Find it.</p>
+  <h1>A secret, folded into<br>the pixels of a picture.</h1>
+  <p class="hero-sub">
+    PixelVault hides a text message inside an ordinary image by quietly editing
+    the last bit of each pixel &mdash; a change too small for the eye to see,
+    but enough to carry your words.
+  </p>
+
+  <div class="hero-actions">
+    <a href="{{ url_for('encode') }}" class="btn btn-primary">Hide a message</a>
+    <a href="{{ url_for('decode') }}" class="btn btn-ghost">Reveal a message</a>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <div class="how-card">
+    <span class="how-index">Encode</span>
+    <h3>Message in, image out</h3>
+    <p>Upload a cover image and type your secret. Each character is converted to
+      bits, and each bit replaces the least significant bit of a pixel channel.</p>
+  </div>
+  <div class="how-card">
+    <span class="how-index">Decode</span>
+    <h3>Image in, message out</h3>
+    <p>Upload the resulting image. PixelVault reads the least significant bit of
+      every pixel channel back out until it finds the end marker.</p>
+  </div>
+</section>
+
+<section class="pixel-demo" aria-hidden="true">
+  <div class="pixel-row">
+    <span class="pixel-byte">01001000</span>
+    <span class="pixel-byte">01101001</span>
+    <span class="pixel-byte">00100001</span>
+  </div>
+  <p class="pixel-caption">the word "Hi!" as it travels through the pixel grid</p>
+</section>
+
+{% endblock %}

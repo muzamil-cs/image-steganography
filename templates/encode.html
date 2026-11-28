@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Encode — PixelVault{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <p class="eyebrow">Step 1</p>
+  <h1>Hide a message inside an image</h1>
+  <p class="hero-sub">Choose a cover image and write the text you want to conceal.
+    The output looks identical to the original but carries your message inside it.</p>
+</section>
+
+{% if success %}
+<section class="result-box success">
+  <p class="result-label">Message hidden successfully</p>
+  <p class="result-text">Your image is ready. Save it somewhere safe &mdash; anyone with
+    the file (and PixelVault's decoder) can read the message.</p>
+  <a class="btn btn-primary" href="{{ url_for('download', filename=download_name) }}">Download image</a>
+  <a class="btn btn-ghost" href="{{ url_for('encode') }}">Hide another message</a>
+</section>
+{% else %}
+<form class="stego-form" method="POST" enctype="multipart/form-data">
+  <label class="field">
+    <span class="field-label">Cover image</span>
+    <input type="file" name="image" accept=".png,.bmp,.jpg,.jpeg" required>
+    <span class="field-hint">PNG works best &mdash; it won't compress away the hidden bits.</span>
+  </label>
+
+  <label class="field">
+    <span class="field-label">Secret message</span>
+    <textarea name="message" rows="5" placeholder="Type the message you want to hide..." required></textarea>
+  </label>
+
+  <button type="submit" class="btn btn-primary">Encode message</button>
+</form>
+{% endif %}
+
+{% endblock %}

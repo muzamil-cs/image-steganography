@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Decode — PixelVault{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <p class="eyebrow">Step 2</p>
+  <h1>Reveal a hidden message</h1>
+  <p class="hero-sub">Upload an image encoded with PixelVault to read the message
+    hidden inside its pixels.</p>
+</section>
+
+{% if hidden_message %}
+<section class="result-box success">
+  <p class="result-label">Hidden message found</p>
+  <p class="revealed-message">{{ hidden_message }}</p>
+  <a class="btn btn-ghost" href="{{ url_for('decode') }}">Decode another image</a>
+</section>
+{% else %}
+<form class="stego-form" method="POST" enctype="multipart/form-data">
+  <label class="field">
+    <span class="field-label">Steganographic image</span>
+    <input type="file" name="image" accept=".png,.bmp,.jpg,.jpeg" required>
+    <span class="field-hint">Use the exact PNG you got from the Encode page.</span>
+  </label>
+
+  <button type="submit" class="btn btn-primary">Decode message</button>
+</form>
+{% endif %}
+
+{% endblock %}

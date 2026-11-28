@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PixelVault — Image Steganography{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="scanline"></div>
+
+  <header class="site-header">
+    <a href="{{ url_for('home') }}" class="brand">
+      <span class="brand-mark">01</span>
+      <span class="brand-name">PixelVault</span>
+    </a>
+    <nav class="site-nav">
+      <a href="{{ url_for('encode') }}" class="{{ 'active' if request.endpoint == 'encode' else '' }}">Encode</a>
+      <a href="{{ url_for('decode') }}" class="{{ 'active' if request.endpoint == 'decode' else '' }}">Decode</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-box">
+          {% for msg in messages %}
+            <p>&gt; {{ msg }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <span>LSB Steganography &middot; Encode / Decode</span>
+  </footer>
+</body>
+</html>
